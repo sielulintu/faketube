@@ -1,28 +1,30 @@
-const video = require('./video')
-const channel = require('./channel')
-class user {
-  constructor(name,email){
+const Video = require('./video')
+class User {
+  constructor(name, email){
     this.name = name
     this.email = email
     this.channel = null
+    this.description = null
+    this.videos = []
   }
-  createChannel(name,description){
-    this.channel = new channel(name,description,this)
+  createChannel(channel, description){
+    this.channel = channel
+    this.description = description
   }
-  createVideo(name,length,description){
-    const user = new video(name,length,description,this.channel)
-    this.channel.videos.push(user);
+  createVideo(name, length, description){
+    const vid = new Video(name, length, description, this.channel)
+    this.videos.push(vid);
   }
 
-  likeVideo(video,action){
+  likeVideo(video, action){
       if (action === 'like') {  
     video.likeCount = video.likeCount + 1;  
   } else if (action === 'dislike') {  
     video.likeCount = video.likeCount - 1;  
   }
   }
-  commentVideo(video,comment){
+  commentVideo(video, comment){
   video.comments.push(comment)
   }
 }
-module.exports = user
+module.exports = User

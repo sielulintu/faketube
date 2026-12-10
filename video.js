@@ -1,5 +1,5 @@
-class video {
-  constructor(name,length,description,channel){
+class Video {
+  constructor(name, length, description, channel){
     this.name = name
     this.description = description
     this.channel = channel
@@ -9,4 +9,4 @@ class video {
     //File Location
   }
 }
-module.exports = video
+module.exports = Video
